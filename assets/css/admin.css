@@ -3,7 +3,8 @@
 
    The shared .ogwm-* vocabulary reused by every admin surface: the Settings
    page, the Bulk Tools page, the media-modal field, and the list-table column.
-   Green #5b8c3e accent, branded header, tabs, white cards, sidebar.
+   Leafprint brand: deep teal #235D56 accent (forest #123C37 deep, ivory tile,
+   gold #C48F3E seed in the mark), branded header, tabs, white cards, sidebar.
    ========================================================================== */
 
 /* ---------- Screen wrapper ---------- */
@@ -32,14 +33,19 @@
 	width: 46px;
 	height: 46px;
 	border-radius: 12px;
-	background: #eef4e8;
-	border: 1px solid #d7e6cc;
-	color: #4b7a3f;
+	background: #f8f1e5;
+	border: 1px solid #e9dcc3;
+	color: #1c4f48;
 }
 .ogwm-mark .dashicons {
 	font-size: 26px;
 	width: 26px;
 	height: 26px;
+}
+.ogwm-mark svg {
+	width: 32px;
+	height: 32px;
+	display: block;
 }
 .ogwm-brand-text h1 {
 	margin: 0;
@@ -55,9 +61,9 @@
 .ogwm-version {
 	font-weight: 600;
 	font-size: .8rem;
-	color: #4b7a3f;
-	background: #eef4e8;
-	border: 1px solid #d7e6cc;
+	color: #1c4f48;
+	background: #e7f1ee;
+	border: 1px solid #c9ddd7;
 	border-radius: 999px;
 	padding: .2rem .7rem;
 }
@@ -91,13 +97,13 @@
 	background: #f6f7f7;
 }
 .ogwm-tab.is-active {
-	color: #2c4f22;
+	color: #123c37;
 	background: #fff;
-	border-bottom-color: #5b8c3e;
+	border-bottom-color: #235d56;
 }
 .ogwm-tab:focus {
 	outline: none;
-	box-shadow: 0 0 0 2px rgba(91, 140, 62, .35);
+	box-shadow: 0 0 0 2px rgba(35, 93, 86, .35);
 }
 
 /* ---------- Notices ---------- */
@@ -203,8 +209,8 @@
 }
 .ogwm-fields input:focus,
 .ogwm-fields select:focus {
-	border-color: #5b8c3e;
-	box-shadow: 0 0 0 1px #5b8c3e;
+	border-color: #235d56;
+	box-shadow: 0 0 0 1px #235d56;
 }
 .ogwm-fields .description {
 	color: #646970;
@@ -218,23 +224,23 @@
 
 /* Brand-green primary button, scoped to our screens */
 .ogwm-screen .button-primary {
-	background: #5b8c3e;
-	border-color: #4b7a3f;
+	background: #235d56;
+	border-color: #1c4f48;
 	box-shadow: none;
 	text-shadow: none;
 }
 .ogwm-screen .button-primary:hover,
 .ogwm-screen .button-primary:focus {
-	background: #4b7a3f;
-	border-color: #2c4f22;
+	background: #1c4f48;
+	border-color: #123c37;
 }
 .ogwm-screen .button-primary:focus {
-	box-shadow: 0 0 0 1px #fff, 0 0 0 3px rgba(91, 140, 62, .5);
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px rgba(35, 93, 86, .5);
 }
 .ogwm-screen .button-primary[disabled],
 .ogwm-screen .button-primary:disabled {
-	background: #a7c08f;
-	border-color: #a7c08f;
+	background: #94b5ad;
+	border-color: #94b5ad;
 }
 .ogwm-submit {
 	margin: 1rem 0 0;
@@ -262,12 +268,12 @@
 	background: #f6f7f7;
 }
 .ogwm-typeoption .dashicons {
-	color: #4b7a3f;
+	color: #1c4f48;
 }
 .ogwm-typeoption:has(input:checked) {
-	border-color: #5b8c3e;
-	background: #eef4e8;
-	color: #2c4f22;
+	border-color: #235d56;
+	background: #e7f1ee;
+	color: #123c37;
 }
 .ogwm-typeoption.is-disabled {
 	opacity: .5;
@@ -333,7 +339,7 @@
 .ogwm-range {
 	width: 220px;
 	max-width: 100%;
-	accent-color: #5b8c3e;
+	accent-color: #235d56;
 }
 .ogwm-output {
 	min-width: 2.5em;
@@ -391,20 +397,20 @@
 	transition: background .12s ease, transform .12s ease;
 }
 .ogwm-poscell:hover .ogwm-poscell-dot {
-	background: #8fae72;
+	background: #7fab9f;
 }
 .ogwm-poscell.is-active,
 .ogwm-poscell:has(input:checked) {
-	border-color: #5b8c3e;
-	background: #eef4e8;
+	border-color: #235d56;
+	background: #e7f1ee;
 }
 .ogwm-poscell.is-active .ogwm-poscell-dot,
 .ogwm-poscell:has(input:checked) .ogwm-poscell-dot {
-	background: #5b8c3e;
+	background: #235d56;
 	transform: scale(1.25);
 }
 .ogwm-poscell input:focus-visible + .ogwm-poscell-dot {
-	box-shadow: 0 0 0 3px rgba(91, 140, 62, .4);
+	box-shadow: 0 0 0 3px rgba(35, 93, 86, .4);
 }
 
 /* ---------- Size checklist ---------- */
@@ -468,7 +474,7 @@
 	background: #c3c4c7;
 }
 .ogwm-dot.is-on {
-	background: #5b8c3e;
+	background: #235d56;
 }
 .ogwm-aside-foot {
 	margin: 1rem 0 0;
@@ -555,7 +561,7 @@
 .ogwm-progress {
 	height: 14px;
 	margin: .75rem 0 .35rem;
-	background: #eef4e8;
+	background: #e7f1ee;
 	border-radius: 999px;
 	overflow: hidden;
 }
@@ -563,7 +569,7 @@
 	display: block;
 	height: 100%;
 	width: 0;
-	background: #5b8c3e;
+	background: #235d56;
 	transition: width .25s ease;
 }
 .ogwm-progress-meta {
@@ -593,8 +599,8 @@
 	border-radius: 8px;
 }
 .ogwm-scope-option:has(input:checked) {
-	border-color: #5b8c3e;
-	background: #eef4e8;
+	border-color: #235d56;
+	background: #e7f1ee;
 }
 .ogwm-scope-option .ogwm-scope-label {
 	font-weight: 600;
@@ -693,7 +699,7 @@
 }
 .ogwm-stat-value {
 	font-weight: 700;
-	color: #2c4f22;
+	color: #123c37;
 }
 
 /* ---------- Watermark control injected into the media-modal details sidebar ----------

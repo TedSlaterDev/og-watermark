@@ -100,7 +100,9 @@ final class SettingsPage {
 			'manage_options',
 			self::PAGE,
 			[ $this, 'render' ],
-			'dashicons-format-image',
+			// Leafprint menu icon (simplified mark); base64 + fill attributes so
+			// WP's svg-painter recolors it to match the user's admin scheme.
+			'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMzIwIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNCA5KSI+PHBhdGggZmlsbD0iI2E3YWFhZCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMjg2IDE0QzI4MiA3MyAyNzkgMTMyIDI1NiAxODRDMjM0IDIzNCAxOTkgMjY2IDE1MSAyNjZDMTI0IDI2NyAxMDcgMjU1IDg0IDI1MUM2MiAyNDcgNDYgMjU0IDI5IDI3NkMyNCAyODMgMTkgMjg3IDEzIDI4NEM3IDI4MiA2IDI3NiAxMCAyNzBDMjIgMjUxIDI3IDIzNiAyNiAyMjBDMjAgMTgxIDI1IDE0OCA0NSAxMTZDNzMgNzIgMTE5IDUwIDE2OSA0NUMyMTggNDAgMjU2IDM3IDI4NiAxNFogTTUyIDE2M0M4MCAxMDIgMTM3IDY5IDE5MCA3M0MyMzcgNzYgMjYyIDEwOCAyNTQgMTQ5QzI0NSAxMTkgMjI1IDEwNSAxOTQgMTA0QzE0NCAxMDAgOTIgMTI0IDUyIDE2M1ogTTQ0IDIzOUM3MSAxOTAgMTA5IDE1MyAxNDUgMTQ0QzE4MyAxMzIgMjE0IDE1MCAyMTUgMTgxQzIxNiAyMDMgMjA0IDIyNSAxODkgMjQxQzE4MiAyNDggMTcxIDI0MSAxNzcgMjMyQzE4OSAyMTUgMTk0IDIwMiAxODcgMTk0QzE3OCAxODMgMTU2IDE5MCAxMzMgMjA3QzExNyAyMTkgMTA0IDIzMSA5MiAyNDRDNzMgMjM3IDYwIDIzNSA0NCAyMzlaIi8+PHBhdGggZmlsbD0iI2E3YWFhZCIgZD0iTTM0IDI3NEM1MyAyNTQgNzYgMjUxIDk2IDI1OUM3OCAyODEgNTkgMjg2IDM0IDI3NFoiLz48L2c+PC9zdmc+',
 			81
 		);
 
@@ -241,7 +243,7 @@ final class SettingsPage {
 		<div class="wrap ogwm-screen">
 			<div class="ogwm-header">
 				<div class="ogwm-brand">
-					<span class="ogwm-mark" aria-hidden="true"><span class="dashicons dashicons-format-image"></span></span>
+					<span class="ogwm-mark" aria-hidden="true"><svg viewBox="0 0 320 320" focusable="false"><g transform="translate(14 9)"><path fill="#235D56" fill-rule="evenodd" d="M286 14C282 73 279 132 256 184C234 234 199 266 151 266C124 267 107 255 84 251C62 247 46 254 29 276C24 283 19 287 13 284C7 282 6 276 10 270C22 251 27 236 26 220C20 181 25 148 45 116C73 72 119 50 169 45C218 40 256 37 286 14Z M52 163C80 102 137 69 190 73C237 76 262 108 254 149C245 119 225 105 194 104C144 100 92 124 52 163Z M44 239C71 190 109 153 145 144C183 132 214 150 215 181C216 203 204 225 189 241C182 248 171 241 177 232C189 215 194 202 187 194C178 183 156 190 133 207C117 219 104 231 92 244C73 237 60 235 44 239Z"/><path fill="#C48F3E" d="M34 274C53 254 76 251 96 259C78 281 59 286 34 274Z"/></g></svg></span>
 					<div class="ogwm-brand-text">
 						<h1><?php esc_html_e( 'OG Watermark', 'og-watermark' ); ?></h1>
 						<p class="ogwm-tagline"><?php esc_html_e( 'Pixel-baked watermarks with safe, restorable originals — by Orchard Grove Media', 'og-watermark' ); ?></p>

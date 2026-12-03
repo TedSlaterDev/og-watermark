@@ -147,7 +147,12 @@ final class SettingsPageTest extends TestCase {
 
 		$this->assertSame( 'manage_options', $menu[0] );
 		$this->assertSame( SettingsPage::PAGE, $menu[1] );
-		$this->assertSame( 'dashicons-format-image', $menu[2] );
+		// The Leafprint brand mark, inlined so svg-painter can recolor it.
+		$this->assertStringStartsWith( 'data:image/svg+xml;base64,', $menu[2] );
+		$decoded = base64_decode( substr( $menu[2], strlen( 'data:image/svg+xml;base64,' ) ), true );
+		$this->assertIsString( $decoded );
+		$this->assertStringContainsString( '<svg', $decoded );
+		$this->assertStringContainsString( 'fill="#a7aaad"', $decoded, 'svg-painter needs fill attributes to recolor the icon per admin scheme' );
 
 		// Only the Settings submenu (shares the parent slug). The former Bulk Tools
 		// submenu is gone — it is now the "Apply" tab on this same page.

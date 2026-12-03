@@ -4,7 +4,7 @@ Tags: watermark, images, media, branding, copyright
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.2.9
+Stable tag: 1.2.10
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,9 @@ support, and lifecycle hardening (clean deactivation/uninstall). Safe upgrade
 from 0.7.0; your settings and backups are preserved.
 
 == Changelog ==
+
+= 1.2.10 =
+* Change (branding): the plugin's admin identity moves to the new OG Watermark **Leafprint** brand — the leaf-with-fingerprint mark (deep teal, with the gold seed) replaces the generic image dashicon in the admin menu and the settings-page header, and the admin accent colour moves from Orchard Grove green to the brand's deep teal. Purely cosmetic: no behaviour, settings, or output changes.
 
 = 1.2.9 =
 * Fix (UI): the OG Watermark row in the media pop-up could render stacked and misaligned — label wrapped on its own lines, the status pill breaking in two, buttons stranded at the left edge — when a CDN or aggressive cache served an **older cached copy of the plugin stylesheet** against the new script (some CDN configurations ignore the `?ver=` cache-buster on static assets). The control's layout now ships **inline within the script that builds it**, so the markup and its geometry are always the same version and stylesheet caching can no longer break the row. The stylesheet rules remain only as a fallback for cached older scripts.
