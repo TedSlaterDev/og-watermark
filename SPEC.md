@@ -28,7 +28,7 @@ These are locked. Where the reviews surfaced a safety conflict, the resolved cal
 5. **Settings:** position (9-point grid), margin (% of shorter edge), scale (logo width % of image width with min/max px clamps), opacity, per-size enable/disable, skip-below-minimum dimension.
 6. **Engine:** prefer Imagick, fall back to GD, capability-probed per format. Compositing works the **raw handle** (WP_Image_Editor cannot overlay/draw); resize/encode reuses WP_Image_Editor.
 7. **Idempotency** via a per-attachment signature (settings + resolved-asset content hashes + plugin version) in post meta; mismatch triggers reprocess **from backup**.
-8. **Conventions:** OGM green `#5b8c3e` UI; Author "Orchard Grove Media LLC"; text domain `og-watermark`; no build step; version bumped every change.
+8. **Conventions:** admin UI in the OGM layout and the Day palette of the plugin's own brand kit (see Admin UX), since 1.2.11; Author "Orchard Grove Media LLC"; text domain `og-watermark`; no build step; version bumped every change.
 
 **Unified naming (as built in M1):** classes are **PSR-4 namespaced** under `OrchardGrove\OgWatermark\` (mapped to `src/` by a hand-rolled `Autoloader`); **global constants** use the `OGWM_` prefix (`OGWM_VERSION`, `OGWM_FILE`, `OGWM_DIR`, `OGWM_URL`, `OGWM_BASENAME`); options are `ogwm_*`, post meta `_ogwm_*`, hooks/filters `ogwm/*` or `ogwm_*`; text domain `og-watermark`. There is **no `OGWM_` class prefix** — where this SPEC still writes a class as `OGWM_Foo`, read it as its namespaced equivalent `OrchardGrove\OgWatermark\…\Foo`. The `OGM_WM_`/`ogm_wm_`/`_ogm_wm_` variants are dropped entirely.
 
@@ -275,11 +275,13 @@ Per-attachment style overrides are **out of scope for v1** (keeps the signature 
 
 ## Admin UX (settings, opt-in, bulk tool)
 
-Top-level OGM-styled menu **"OG Watermark"** (`dashicons-format-image`), submenus **Settings** + **Bulk Tools**. Header → tabs → white cards → sidebar, classes `.ogwm-*` mirroring `.ogm-eqa-*`/`.hseo-*`.
+Top-level OGM-styled menu **"OG Watermark"** (the brand kit's own icon), submenus **Settings** + **Bulk Tools**. Header → tabs → white cards → sidebar, classes `.ogwm-*` mirroring `.ogm-eqa-*`/`.hseo-*`.
+
+**Brand (1.2.11, 2026-12-23, "The lotus leaf").** The kit is the master and lives outside this repo, in `~/ogwatermark-site/brand/OG-Watermark-Brand-Kit/`. The settings page's h1 is `assets/img/logo.svg` (a copy of `~/ogwatermark-site/brand/compact/logo.svg`, 236 px wide; the kit's smallest is 230), and the menu icon is `brand/compact/menu-icon.svg`, base64 in `SettingsPage::addMenu()` with `#a7aaad` fills so WordPress recolours it. Colours in `assets/css/admin.css`: ink `#173D41` (buttons, focus, active tab), accent `#146565` (small text, icons), night `#103336` (hovers), Paper `#F9F6ED` (tints); the kit's gold `#AE7718` is for the drawing only. Status colours stay WordPress's. The brand is admin-only: the watermark, its default text, font and colours (`#ffffff` / `#000000`) are settings and output, never brand.
 
 **Settings page** (`<form action="options.php">` + `settings_fields('ogwm_settings_group')`):
 1. **Watermark type** — radio logo｜text; JS toggles panels. Logo: `wp.media` picker → stores attachment ID; PNG-only. Text: template input (tokens), size, color, stroke｜shadow｜none + treatment color.
-2. **Placement** — 3×3 grid radio picker (active cell green); margin (% shorter edge).
+2. **Placement** — 3×3 grid radio picker (active cell in the brand ink); margin (% shorter edge).
 3. **Sizing & opacity** — scale slider + min/max px clamps; opacity slider; `<output>` mirrors.
 4. **Sizes** — checklist from `wp_get_registered_image_subsizes()` + `full` (with `-scaled` note); skip-below-min px input.
 5. **Sidebar** — live preview card + "Backup storage" card + at-a-glance status.

@@ -4,7 +4,7 @@ Tags: watermark, images, media, branding, copyright
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.2.10
+Stable tag: 1.2.11
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -199,6 +199,9 @@ support, and lifecycle hardening (clean deactivation/uninstall). Safe upgrade
 from 0.7.0; your settings and backups are preserved.
 
 == Changelog ==
+
+= 1.2.11 =
+* New look: the settings page and admin menu have the new OG Watermark logo, a lotus leaf whose veins form a fingerprint, with its deep teal on the tabs, buttons and focus rings. Nothing about your watermark, settings or images changes. (As after any update, images already watermarked are labelled "Out of date" in the media library; their marks are the same, so there's no need to redo them.)
 
 = 1.2.10 =
 * Change (branding): the plugin's admin identity moves to the new OG Watermark **Leafprint** brand — the leaf-with-fingerprint mark (deep teal, with the gold seed) replaces the generic image dashicon in the admin menu and the settings-page header, and the admin accent colour moves from Orchard Grove green to the brand's deep teal. Purely cosmetic: no behaviour, settings, or output changes.

@@ -3,8 +3,11 @@
 
    The shared .ogwm-* vocabulary reused by every admin surface: the Settings
    page, the Bulk Tools page, the media-modal field, and the list-table column.
-   Leafprint brand: deep teal #235D56 accent (forest #123C37 deep, ivory tile,
-   gold #C48F3E seed in the mark), branded header, tabs, white cards, sidebar.
+   Branded header, tabs, white cards, sidebar, in the Day palette of the
+   plugin's brand kit ("The lotus leaf", 1.2.11): ink #173D41 (buttons, focus,
+   active tab; 11.8:1 on white), accent #146565 (small text and icons; 6.8:1),
+   night #103336 (hovers), Paper #F9F6ED (tints). The kit's gold #AE7718 stays
+   in the logo. Status colours are WordPress's own.
    ========================================================================== */
 
 /* ---------- Screen wrapper ---------- */
@@ -26,32 +29,19 @@
 	align-items: center;
 	gap: .85rem;
 }
-.ogwm-mark {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 46px;
-	height: 46px;
-	border-radius: 12px;
-	background: #f8f1e5;
-	border: 1px solid #e9dcc3;
-	color: #1c4f48;
-}
-.ogwm-mark .dashicons {
-	font-size: 26px;
-	width: 26px;
-	height: 26px;
-}
-.ogwm-mark svg {
-	width: 32px;
-	height: 32px;
-	display: block;
-}
 .ogwm-brand-text h1 {
 	margin: 0;
 	padding: 0;
 	font-size: 1.5rem;
-	line-height: 1.2;
+	line-height: 1;
+}
+/* The kit's logo, leaf and name in one drawing; its smallest size is 230 px wide. */
+.ogwm-brand-text h1 img {
+	display: block;
+	width: 236px;
+	max-width: 100%;
+	height: auto;
+	margin: 0 0 .4rem;
 }
 .ogwm-tagline {
 	margin: .15rem 0 0;
@@ -61,9 +51,9 @@
 .ogwm-version {
 	font-weight: 600;
 	font-size: .8rem;
-	color: #1c4f48;
-	background: #e7f1ee;
-	border: 1px solid #c9ddd7;
+	color: #146565;
+	background: #f9f6ed;
+	border: 1px solid #ddd9cc;
 	border-radius: 999px;
 	padding: .2rem .7rem;
 }
@@ -97,13 +87,13 @@
 	background: #f6f7f7;
 }
 .ogwm-tab.is-active {
-	color: #123c37;
+	color: #173d41;
 	background: #fff;
-	border-bottom-color: #235d56;
+	border-bottom-color: #173d41;
 }
 .ogwm-tab:focus {
 	outline: none;
-	box-shadow: 0 0 0 2px rgba(35, 93, 86, .35);
+	box-shadow: 0 0 0 2px rgba(20, 101, 101, .4);
 }
 
 /* ---------- Notices ---------- */
@@ -209,8 +199,8 @@
 }
 .ogwm-fields input:focus,
 .ogwm-fields select:focus {
-	border-color: #235d56;
-	box-shadow: 0 0 0 1px #235d56;
+	border-color: #173d41;
+	box-shadow: 0 0 0 1px #173d41;
 }
 .ogwm-fields .description {
 	color: #646970;
@@ -222,25 +212,40 @@
 	padding: 1px 6px;
 }
 
-/* Brand-green primary button, scoped to our screens */
+/* Brand primary button, scoped to our screens */
 .ogwm-screen .button-primary {
-	background: #235d56;
-	border-color: #1c4f48;
+	background: #173d41;
+	border-color: #173d41;
 	box-shadow: none;
 	text-shadow: none;
 }
 .ogwm-screen .button-primary:hover,
 .ogwm-screen .button-primary:focus {
-	background: #1c4f48;
-	border-color: #123c37;
+	background: #103336;
+	border-color: #103336;
 }
 .ogwm-screen .button-primary:focus {
-	box-shadow: 0 0 0 1px #fff, 0 0 0 3px rgba(35, 93, 86, .5);
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px #146565;
 }
 .ogwm-screen .button-primary[disabled],
 .ogwm-screen .button-primary:disabled {
-	background: #94b5ad;
-	border-color: #94b5ad;
+	background: #97a8aa;
+	border-color: #97a8aa;
+}
+/* Secondary buttons (Select logo, Re-detect) in the brand outline, not blue */
+.ogwm-screen .button:not(.button-primary):not(.button-link) {
+	color: #173d41;
+	border-color: #146565;
+}
+.ogwm-screen .button:not(.button-primary):not(.button-link):hover {
+	color: #103336;
+	border-color: #173d41;
+	background: #f9f6ed;
+}
+.ogwm-screen .button:not(.button-primary):not(.button-link):focus {
+	color: #103336;
+	border-color: #173d41;
+	box-shadow: 0 0 0 1px #173d41;
 }
 .ogwm-submit {
 	margin: 1rem 0 0;
@@ -268,12 +273,12 @@
 	background: #f6f7f7;
 }
 .ogwm-typeoption .dashicons {
-	color: #1c4f48;
+	color: #146565;
 }
 .ogwm-typeoption:has(input:checked) {
-	border-color: #235d56;
-	background: #e7f1ee;
-	color: #123c37;
+	border-color: #173d41;
+	background: #f9f6ed;
+	color: #173d41;
 }
 .ogwm-typeoption.is-disabled {
 	opacity: .5;
@@ -339,7 +344,7 @@
 .ogwm-range {
 	width: 220px;
 	max-width: 100%;
-	accent-color: #235d56;
+	accent-color: #173d41;
 }
 .ogwm-output {
 	min-width: 2.5em;
@@ -397,20 +402,20 @@
 	transition: background .12s ease, transform .12s ease;
 }
 .ogwm-poscell:hover .ogwm-poscell-dot {
-	background: #7fab9f;
+	background: #8ab2b2;
 }
 .ogwm-poscell.is-active,
 .ogwm-poscell:has(input:checked) {
-	border-color: #235d56;
-	background: #e7f1ee;
+	border-color: #173d41;
+	background: #f9f6ed;
 }
 .ogwm-poscell.is-active .ogwm-poscell-dot,
 .ogwm-poscell:has(input:checked) .ogwm-poscell-dot {
-	background: #235d56;
+	background: #173d41;
 	transform: scale(1.25);
 }
 .ogwm-poscell input:focus-visible + .ogwm-poscell-dot {
-	box-shadow: 0 0 0 3px rgba(35, 93, 86, .4);
+	box-shadow: 0 0 0 3px rgba(20, 101, 101, .45);
 }
 
 /* ---------- Size checklist ---------- */
@@ -474,7 +479,7 @@
 	background: #c3c4c7;
 }
 .ogwm-dot.is-on {
-	background: #235d56;
+	background: #146565;
 }
 .ogwm-aside-foot {
 	margin: 1rem 0 0;
@@ -561,7 +566,7 @@
 .ogwm-progress {
 	height: 14px;
 	margin: .75rem 0 .35rem;
-	background: #e7f1ee;
+	background: #e8e4d8;
 	border-radius: 999px;
 	overflow: hidden;
 }
@@ -569,7 +574,7 @@
 	display: block;
 	height: 100%;
 	width: 0;
-	background: #235d56;
+	background: #173d41;
 	transition: width .25s ease;
 }
 .ogwm-progress-meta {
@@ -599,8 +604,8 @@
 	border-radius: 8px;
 }
 .ogwm-scope-option:has(input:checked) {
-	border-color: #235d56;
-	background: #e7f1ee;
+	border-color: #173d41;
+	background: #f9f6ed;
 }
 .ogwm-scope-option .ogwm-scope-label {
 	font-weight: 600;
@@ -699,7 +704,7 @@
 }
 .ogwm-stat-value {
 	font-weight: 700;
-	color: #123c37;
+	color: #173d41;
 }
 
 /* ---------- Watermark control injected into the media-modal details sidebar ----------

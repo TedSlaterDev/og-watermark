@@ -147,7 +147,7 @@ final class SettingsPageTest extends TestCase {
 
 		$this->assertSame( 'manage_options', $menu[0] );
 		$this->assertSame( SettingsPage::PAGE, $menu[1] );
-		// The Leafprint brand mark, inlined so svg-painter can recolor it.
+		// The brand kit's menu icon, inlined so svg-painter can recolor it.
 		$this->assertStringStartsWith( 'data:image/svg+xml;base64,', $menu[2] );
 		$decoded = base64_decode( substr( $menu[2], strlen( 'data:image/svg+xml;base64,' ) ), true );
 		$this->assertIsString( $decoded );
@@ -219,6 +219,10 @@ final class SettingsPageTest extends TestCase {
 		$this->stubManagerStats();
 
 		$html = $this->capture();
+
+		// 1.2.11: the brand kit's logo is the h1, named by its alt, and the file ships.
+		$this->assertMatchesRegularExpression( '#<h1><img src="[^"]*/assets/img/logo\.svg\?ver=[^"]*" width="236" height="43" alt="OG Watermark" /></h1>#', $html );
+		$this->assertFileExists( OGWM_DIR . 'assets/img/logo.svg' );
 
 		// Posts to options.php through the Settings API with the right group.
 		$this->assertStringContainsString( 'action="options.php"', $html );
